@@ -21,20 +21,10 @@ pnpm docs:preview
 pnpm vp-update
 ```
 
-## Deploy to GitHub Pages
+## Deploy
 
-The plume theme has been created with GitHub Actions: `.github/workflows/docs-deploy.yml`. You also need to make the following settings in the GitHub repository:
-
-- [ ] `settings > Actions > General`, Scroll to the bottom of the page, under `Workflow permissions`, check `Read and write permissions`, and click the save button.
-
-- [ ] `settings > Pages`, In `Build and deployment`, select `Deploy from a branch` for `Source`, choose `gh-pages` for `Branch`, and click the save button.
-  (The `gh-pages` branch may not exist upon first creation. You can complete the above setup first, push the code to the main branch, wait for `github actions` to finish, and then proceed with the setup.)
-
-- [ ] Modify the `base` option in `docs/.vuepress/config.ts`:
-  - If you are planning to deploy to `https://<USERNAME>.github.io/`, you can skip this step as `base` defaults to `"/"`.
-  - If you are planning to deploy to `https://<USERNAME>.github.io/<REPO>/`, meaning your repository URL is `https://github.com/<USERNAME>/<REPO>`, set `base` to `"/<REPO>/"`.
-
-To customize a domain name, please refer to [Github Pages](https://docs.github.com/zh/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)
+- **Primary (Cloudflare Pages)**: Pushing to `main` automatically triggers Cloudflare Pages to run `pnpm docs:build` and publish `docs/.vuepress/dist` to `https://worthy.cc`.
+- **Manual Rollback (GitHub Pages)**: [.github/workflows/deploy.yml](.github/workflows/deploy.yml) is retained for manual `workflow_dispatch` fallback only (deploys `docs/.vuepress/dist` to `gh-pages` using `secrets.ACCESS_TOKEN`).
 
 ## Documents
 
