@@ -10,8 +10,29 @@
  */
 
 import { viteBundler } from '@vuepress/bundler-vite'
+import { feedPlugin } from '@vuepress/plugin-feed'
 import { defineUserConfig } from 'vuepress'
 import { plumeTheme } from 'vuepress-theme-plume'
+
+function parsePostDate(value: unknown, fallbackMs?: number): Date | null {
+  if (value instanceof Date && !Number.isNaN(value.getTime()))
+    return value
+  if (typeof value === 'string' && value.trim()) {
+    const normalized = value.trim().replace(/\//g, '-')
+    const isoLike = normalized.includes('T')
+      ? normalized
+      : normalized.replace(/\s+/, 'T')
+    const withTz = /(?:Z|[+-]\d{2}:?\d{2})$/.test(isoLike)
+      ? isoLike
+      : isoLike.includes('T')
+        ? `${isoLike}+08:00`
+        : `${isoLike}T00:00:00+08:00`
+    const parsed = new Date(withTz)
+    if (!Number.isNaN(parsed.getTime()))
+      return parsed
+  }
+  return typeof fallbackMs === 'number' ? new Date(fallbackMs) : null
+}
 
 export default defineUserConfig({
   base: '/',
@@ -174,4 +195,63 @@ export default defineUserConfig({
     //   locale: '/',    // 默认仅为主语言生成 llms 友好内容
     // }
   }),
+
+  plugins: [
+    feedPlugin({
+      hostname: 'https://worthy.cc',
+      rss: true,
+      atom: true,
+      icon: '/img/favicon.svg?v=2',
+      image: '/img/logo.svg?v=2',
+      channel: {
+        title: 'WORTHY BLOG',
+        description: '技术与生活的长期记录',
+        author: {
+          name: 'worthy',
+          email: 'admin@worthy.cc',
+          url: 'https://worthy.cc',
+        },
+      },
+      filter: page => Boolean(
+        page.filePathRelative
+        && page.filePathRelative.startsWith('blog/')
+        && page.frontmatter.article !== false
+        && page.frontmatter.feed !== false,
+      ),
+      sorter: (pageA, pageB) => {
+        const timeA = parsePostDate(
+          pageA.frontmatter.createTime ?? pageA.frontmatter.date,
+          (pageA.data as { git?: { createdTime?: number } }).git?.createdTime,
+        )?.getTime() ?? 0
+        const timeB = parsePostDate(
+          pageB.frontmatter.createTime ?? pageB.frontmatter.date,
+          (pageB.data as { git?: { createdTime?: number } }).git?.createdTime,
+        )?.getTime() ?? 0
+        return timeB - timeA
+      },
+      getter: {
+        publishDate: page => parsePostDate(
+          page.frontmatter.createTime ?? page.frontmatter.date,
+          (page.data as { git?: { createdTime?: number } }).git?.createdTime,
+        ),
+        lastUpdateDate: (page) => {
+          const updatedTime = (page.data as { git?: { updatedTime?: number } }).git?.updatedTime
+          if (typeof updatedTime === 'number')
+            return new Date(updatedTime)
+          return parsePostDate(page.frontmatter.createTime ?? page.frontmatter.date) ?? new Date()
+        },
+        author: (page) => {
+          const fmAuthor = page.frontmatter.author
+          if (fmAuthor && typeof fmAuthor === 'object' && !Array.isArray(fmAuthor) && typeof fmAuthor.name === 'string') {
+            return [{
+              name: fmAuthor.name,
+              email: 'email' in fmAuthor && typeof fmAuthor.email === 'string' ? fmAuthor.email : 'admin@worthy.cc',
+              url: 'url' in fmAuthor && typeof fmAuthor.url === 'string' ? fmAuthor.url : 'https://worthy.cc',
+            }]
+          }
+          return [{ name: 'worthy', email: 'admin@worthy.cc', url: 'https://worthy.cc' }]
+        },
+      },
+    }),
+  ],
 })
