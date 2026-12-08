@@ -79,3 +79,10 @@ body { background: var(--vp-c-bg); }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 :where(a, button, input):focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 4px; }
+.vp-footer .fb-badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: 10px; }
+.vp-footer .fb-badges .fb-badge-link { display: inline-flex; align-items: center; text-decoration: none; text-decoration-line: none; }
+.vp-footer .fb-badges .fb-badge-link img { width: auto; height: 32px; }
+.vp-footer .fb-badges .fb-img-light { display: block; }
+.vp-footer .fb-badges .fb-img-dark { display: none; }
+[data-theme="dark"] .vp-footer .fb-badges .fb-img-light { display: none; }
+[data-theme="dark"] .vp-footer .fb-badges .fb-img-dark { display: block; }

@@ -43,7 +43,7 @@ export default defineThemeConfig({
   /* 站点页脚 */
   footer: {
     message: 'Powered by <a target="_blank" href="https://v2.vuepress.vuejs.org/">VuePress</a> & <a target="_blank" href="https://theme-plume.vuejs.press">vuepress-theme-plume</a>',
-    copyright: '订阅：<a href="/rss.xml">RSS</a> · <a href="/atom.xml">Atom</a>',
+    copyright: '订阅：<a href="/rss.xml">RSS</a> · <a href="/atom.xml">Atom</a><div class="fb-badges"><a class="fb-badge-link" href="https://www.foreverblog.cn/" target="_blank" rel="noopener noreferrer" title="十年之约成员博客"><img class="fb-img-light" src="https://www.foreverblog.cn/assets/logo/logo_v2_black.png" alt="十年之约" loading="lazy"><img class="fb-img-dark" src="https://www.foreverblog.cn/assets/logo/logo_v2_light.png" alt="十年之约" loading="lazy"></a><a class="fb-badge-link" href="https://www.foreverblog.cn/go.html" target="_blank" rel="noopener noreferrer" title="虫洞 · 随机访问十年之约成员博客"><img class="fb-img-light" src="https://www.foreverblog.cn/assets/logo/wormhole_v2_dark.webp" alt="十年之约虫洞" loading="lazy"><img class="fb-img-dark" src="https://www.foreverblog.cn/assets/logo/wormhole_v2_light.webp" alt="十年之约虫洞" loading="lazy"></a></div>',
   },
 
   /**
